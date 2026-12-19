@@ -79,6 +79,46 @@ export const ALIANZAS = [
       ],
     }),
   },
+  {
+    clave: 'mujeres-por-un-lazo',
+    organizacion: 'Mujeres por un Lazo',
+    para: 'hola@mujeresporunlazo.org',
+    enviarEl: '2026-12-22T08:30:00-03:00', // martes 22-dic 8:30 Chile, aprobado por la usuaria
+    fuenteEmail: 'https://www.mujeresporunlazo.org/contacto',
+    asunto: 'Un día de cuidado para las mujeres que acompañan: retiro en Frutillar, 23 de enero',
+    html: plantilla({
+      saludo: 'Hola, equipo de Mujeres por un Lazo:',
+      foto: 'flor-blanca.jpg',
+      alt: 'Flores blancas entre hojas verdes del bosque',
+      parrafos: [
+        'Soy Bernardita Mir, fundadora de Luma Arte, una empresa que busca impulsar viajes con sentido: que la gente venga al sur no solo a mirarlo, sino a vivir algo que la cambie por dentro.',
+        `El <strong>sábado 23 de enero</strong> hacemos nuestro primer <strong>Retiro de mujeres en Frutillar</strong>. ${RETIRO}`,
+        'Pensé en ustedes porque las mujeres que acompañan viven el cáncer en el cuerpo y también en el ánimo, y muchas veces su vida gira en torno a controles y tratamientos. Este retiro les regala un día para habitar el cuerpo desde otro lugar, con movimiento suave, arte y agua tibia, y para compartir con otras mujeres en un círculo que sostiene: algo muy cercano al apoyo entre pares que ustedes ya cultivan.',
+        'Por eso les propongo <strong>comprar un grupo de cupos a precio preferencial para regalarlos</strong> a mujeres de sus grupos de apoyo, por ejemplo a sobrevivientes o a quienes están cerrando su tratamiento. Para grupos de 3 cupos o más, el valor sería de <strong>$98.000 por cupo</strong> (el valor normal va de $115.000 a $150.000). Quedan {cupos} cupos. Si alguna de ellas está en tratamiento, lo conversamos antes para que pueda vivir el día a su ritmo.',
+        '¿Conversamos? Me encantaría contarles más por teléfono, cuando les acomode.',
+      ],
+    }),
+  },
+  {
+    clave: 'yo-mujer',
+    organizacion: 'Corporación Yo Mujer',
+    para: 'yomujer@corporacionyomujer.cl',
+    enviarEl: '2026-12-22T08:30:00-03:00', // martes 22-dic 8:30 Chile, aprobado por la usuaria
+    fuenteEmail: 'https://corporacionyomujer.cl/contacto/',
+    asunto: 'Un regalo para las mujeres que acompaña Yo Mujer: retiro en Frutillar',
+    html: plantilla({
+      saludo: 'Hola, equipo de Corporación Yo Mujer:',
+      foto: 'flor-blanca.jpg',
+      alt: 'Flores blancas entre hojas verdes del bosque',
+      parrafos: [
+        'Soy Bernardita Mir, fundadora de Luma Arte, una empresa que busca impulsar viajes con sentido: que la gente venga al sur no solo a mirarlo, sino a vivir algo que la cambie por dentro.',
+        `El <strong>sábado 23 de enero</strong> hacemos nuestro primer <strong>Retiro de mujeres en Frutillar</strong>. ${RETIRO}`,
+        'Pensé en ustedes porque llevan más de 25 años acompañando emocionalmente a mujeres con cáncer de mama y a sus familias. Este retiro trabaja lo emocional desde el cuerpo y en comunidad, y puede ser un complemento cálido a sus talleres: un día fuera de la rutina de tratamientos, en la naturaleza del sur, para volver a sentirse bien en el propio cuerpo.',
+        'Por eso les propongo <strong>comprar un grupo de cupos a precio preferencial para regalarlos</strong> a pacientes de sus talleres, o a mujeres que terminaron su tratamiento como cierre de ese proceso. Para grupos de 3 cupos o más, el valor sería de <strong>$98.000 por cupo</strong> (el valor normal va de $115.000 a $150.000). Quedan {cupos} cupos. Si alguna de ellas está en tratamiento, lo conversamos antes para que pueda vivir el día a su ritmo.',
+        '¿Conversamos? Me encantaría contarles más por teléfono, cuando les acomode.',
+      ],
+    }),
+  },
 ];
 
 export function alianzaPorClave(clave) {
