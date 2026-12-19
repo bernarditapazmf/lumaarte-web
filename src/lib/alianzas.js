@@ -119,6 +119,66 @@ export const ALIANZAS = [
       ],
     }),
   },
+  {
+    clave: 'mujeres-siglo-21',
+    organizacion: 'Corporación Mujeres Siglo XXI',
+    para: 'mujeressiglo21loshualles@gmail.com',
+    enviarEl: '2026-12-23T08:30:00-03:00', // miércoles 23-dic 8:30 Chile, aprobado por la usuaria
+    fuenteEmail: 'https://mujeressiglo21.cl/contactanos/',
+    asunto: 'Un día de cuidado para las mujeres de Osorno: retiro en Frutillar, 23 de enero',
+    html: plantilla({
+      saludo: 'Hola, equipo de Mujeres Siglo XXI:',
+      foto: 'yurt-bosque.jpg',
+      alt: 'Yurt entre los árboles del bosque del sur, donde se hace el retiro',
+      parrafos: [
+        'Soy Bernardita Mir, fundadora de Luma Arte, una empresa que busca impulsar viajes con sentido: que la gente venga al sur no solo a mirarlo, sino a vivir algo que la cambie por dentro.',
+        `El <strong>sábado 23 de enero</strong> hacemos nuestro primer <strong>Retiro de mujeres en Frutillar</strong>. ${RETIRO}`,
+        'Pensé en ustedes porque trabajan día a día por la autonomía de las mujeres de Osorno y acompañan procesos muy duros. Muchas de las mujeres que llegan a ustedes cargan mucho y casi nunca tienen un espacio para sí mismas. Este retiro es un día de cuidado, en un círculo seguro de mujeres y a menos de una hora de Osorno, para respirar, volver al cuerpo y llevarse a casa un recuerdo de su propia fuerza.',
+        'Por eso les propongo <strong>comprar un grupo de cupos a precio preferencial para regalarlos</strong> a mujeres que acompañan, o a las mujeres de su propio equipo, que también sostienen mucho. Para grupos de 3 cupos o más, el valor sería de <strong>$98.000 por cupo</strong> (el valor normal va de $115.000 a $150.000). Quedan {cupos} cupos.',
+        '¿Conversamos? Me encantaría contarles más por teléfono, cuando les acomode.',
+      ],
+    }),
+  },
+  {
+    clave: 'valientes',
+    organizacion: 'Corporación Valientes',
+    para: 'corporacionvalientes@gmail.com',
+    enviarEl: '2026-12-23T08:30:00-03:00', // miércoles 23-dic 8:30 Chile, aprobado por la usuaria
+    fuenteEmail: 'https://corporacionvalientes.cl/contacto/',
+    asunto: 'Un día para habitar el cuerpo con suavidad: retiro de mujeres en Frutillar',
+    html: plantilla({
+      saludo: 'Hola, equipo de Corporación Valientes:',
+      foto: 'flor-blanca.jpg',
+      alt: 'Flores blancas entre hojas verdes del bosque',
+      parrafos: [
+        'Soy Bernardita Mir, fundadora de Luma Arte, una empresa que busca impulsar viajes con sentido: que la gente venga al sur no solo a mirarlo, sino a vivir algo que la cambie por dentro.',
+        `El <strong>sábado 23 de enero</strong> hacemos nuestro primer <strong>Retiro de mujeres en Frutillar</strong>. ${RETIRO}`,
+        'Pensé en ustedes porque acompañan a mujeres con cáncer de mama metastásico y ginecológico, y porque creen, como nosotras, que el cuidado también es parte del tratamiento. Este retiro les regala un día para habitar el cuerpo con suavidad, con arte, agua tibia y un círculo de mujeres que sostiene, en medio de la naturaleza del sur.',
+        'Por eso les propongo <strong>comprar un grupo de cupos a precio preferencial para regalarlos</strong> a mujeres que acompañan o a sus voluntarias. Para grupos de 3 cupos o más, el valor sería de <strong>$98.000 por cupo</strong> (el valor normal va de $115.000 a $150.000). Quedan {cupos} cupos. Si alguna de ellas está en tratamiento, lo conversamos antes para que pueda vivir el día a su ritmo.',
+        '¿Conversamos? Me encantaría contarles más por teléfono, cuando les acomode.',
+      ],
+    }),
+  },
+  {
+    clave: 'comunidadmujer',
+    organizacion: 'ComunidadMujer',
+    para: 'hola@comunidadmujer.cl',
+    enviarEl: '2026-12-23T08:30:00-03:00', // miércoles 23-dic 8:30 Chile, aprobado por la usuaria
+    fuenteEmail: 'https://www.comunidadmujer.cl/',
+    asunto: 'Las que cuidan también necesitan cuidado: retiro de mujeres en Frutillar',
+    html: plantilla({
+      saludo: 'Hola, equipo de ComunidadMujer:',
+      foto: 'circulo.jpg',
+      alt: 'Círculo de mujeres sentadas en el suelo de madera alrededor de un altar',
+      parrafos: [
+        'Soy Bernardita Mir, fundadora de Luma Arte, una empresa que busca impulsar viajes con sentido: que la gente venga al sur no solo a mirarlo, sino a vivir algo que la cambie por dentro.',
+        `El <strong>sábado 23 de enero</strong> hacemos nuestro primer <strong>Retiro de mujeres en Frutillar</strong>. ${RETIRO}`,
+        'Pensé en ustedes por su trabajo en cuidados: las mujeres que cuidan a otros son las que menos espacio tienen para cuidarse a sí mismas. Este retiro es justamente ese espacio, un día entero para bajar el ritmo, volver al cuerpo y compartir con otras mujeres, en la naturaleza del sur.',
+        'Por eso les propongo <strong>comprar un grupo de cupos a precio preferencial para regalarlos</strong>, por ejemplo a lideresas de las iniciativas comunitarias que apoyan con el Fondo Mujeres por la Equidad, sobre todo a las del sur, o a mujeres cuidadoras. Para grupos de 3 cupos o más, el valor sería de <strong>$98.000 por cupo</strong> (el valor normal va de $115.000 a $150.000). Quedan {cupos} cupos.',
+        '¿Conversamos? Me encantaría contarles más por teléfono, cuando les acomode.',
+      ],
+    }),
+  },
 ];
 
 export function alianzaPorClave(clave) {
