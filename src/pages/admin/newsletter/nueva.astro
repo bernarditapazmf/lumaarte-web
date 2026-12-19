@@ -314,8 +314,9 @@ try { secciones = JSON.parse(campana?.cuerpo || '[]'); } catch {}
     </div>
     <div class="card">
       <label class="c-label">Envío por tandas <span style="font-weight:400;text-transform:none;letter-spacing:0">(opcional)</span></label>
-      <div class="c-hint">Máximo de correos por día. Se envía la primera tanda al confirmar y el resto cada 24 horas, sin repetir a nadie. Déjalo vacío para enviar a todos de una vez. Con el plan gratis de Resend el límite es 100 al día, incluyendo los correos automáticos del sitio.</div>
-      <input type="number" id="f-por-dia" min="1" step="1" placeholder="Ej: 100" oninput="updateSummary()" />
+      <div class="c-hint">Máximo de correos por día. Las tandas salen todos los días a las 18:00 (hora de Chile), sin repetir a nadie. Déjalo vacío para enviar a todos de una vez. Sube el número de a poco para cuidar la reputación del dominio.</div>
+      <input type="number" id="f-por-dia" min="1" step="1" placeholder="Ej: 400" oninput="updateSummary()" />
+      <label class="c-hint" style="display:flex;gap:8px;align-items:center;margin-top:10px;cursor:pointer"><input type="checkbox" id="f-programar" checked onchange="updateSummary()" style="width:auto" /> Que la primera tanda también salga a las 18:00 (si no, sale al confirmar)</label>
     </div>
     <div class="test-box">
       <label class="c-label">Enviar correo de prueba</label>
@@ -585,7 +586,8 @@ window.sendAll = async () => {
   if (['enviado', 'enviando', 'pausado'].includes(campanaEstado)) { setStatus('Esta campaña ya fue enviada o está en envío diario.', false); return; }
   const porDia = porDiaVal();
   const audiencia = aud();
-  if (!confirm(`¿Enviar "${asunto}" a ${destTexto()}${porDia ? `, en tandas de ${porDia} al día` : ''}? Esta acción no se puede deshacer.`)) return;
+  const programar = programarVal();
+  if (!confirm(`¿${programar ? 'Programar' : 'Enviar'} "${asunto}" a ${destTexto()}${porDia ? `, en tandas de ${porDia} al día` : ''}${programar ? ', empezando hoy o mañana a las 18:00' : ''}? Esta acción no se puede deshacer.`)) return;
   await saveDraft();
   const nxt = document.getElementById('btn-next');
   nxt.disabled = true; nxt.textContent = 'Enviando…';
@@ -593,11 +595,14 @@ window.sendAll = async () => {
   const res = await fetch('/api/admin/newsletter-send', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ test: false, asunto, html, campanaId: savedId, audiencia, porDia }),
+    body: JSON.stringify({ test: false, asunto, html, campanaId: savedId, audiencia, porDia, programar }),
   });
   const data = await res.json();
   nxt.disabled = false;
-  if (data.ok) {
+  if (data.ok && data.programada) {
+    setStatus('✓ Programada: la primera tanda sale a las 18:00.', true);
+    setTimeout(() => { window.location.href = '/admin/newsletter'; }, 2500);
+  } else if (data.ok) {
     setStatus(`✓ Enviado a ${data.enviados} personas${data.errors?.length ? ` (${data.errors.length} con error)` : ''}${data.pendientes ? `. Quedan ${data.pendientes}: siguen mañana.` : '.'}`, true);
     if (data.errors?.length) console.warn('Correos con error:', data.errors);
     setTimeout(() => { window.location.href = '/admin/newsletter'; }, 2500);
@@ -608,6 +613,7 @@ window.sendAll = async () => {
 };
 
 function porDiaVal() { return Math.max(0, Math.floor(Number(v('f-por-dia')) || 0)); }
+function programarVal() { return porDiaVal() > 0 && Boolean(document.getElementById('f-programar')?.checked); }
 function aud() { return document.querySelector('input[name="audiencia"]:checked')?.value || 'suscriptores'; }
 function destTexto() {
   const a = aud();
@@ -623,7 +629,7 @@ function updateSummary() {
   set('sum-secciones', secs.length + ' sección' + (secs.length === 1 ? '' : 'es'));
   set('sum-header',    v('f-header-img') || 'Sin imagen');
   set('sum-dest',      destTexto());
-  set('sum-ritmo',     porDiaVal() ? `${porDiaVal()} por día` : 'Todos de una vez');
+  set('sum-ritmo',     porDiaVal() ? `${porDiaVal()} por día, a las 18:00${programarVal() ? '' : ' (la primera tanda al confirmar)'}` : 'Todos de una vez');
 }
 
 // ─── STATUS ──────────────────────────────────────────

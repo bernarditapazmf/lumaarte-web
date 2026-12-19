@@ -9,7 +9,7 @@ const json = (data, status = 200) => new Response(JSON.stringify(data), { status
 export async function POST({ request }) {
   if (!isAuthenticated(request)) return json({ ok: false, error: 'unauthorized' }, 401);
 
-  const { test, asunto, html, campanaId, audiencia = 'suscriptores', porDia = 0 } = await request.json();
+  const { test, asunto, html, campanaId, audiencia = 'suscriptores', porDia = 0, programar = false } = await request.json();
   if (!import.meta.env.RESEND_API_KEY) return json({ ok: false, error: 'RESEND_API_KEY no configurado' }, 500);
 
   const db = await initDb();
@@ -24,13 +24,16 @@ export async function POST({ request }) {
   if (!AUDIENCIAS[audiencia]) return json({ ok: false, error: 'audiencia inválida' }, 422);
   if (!campanaId) return json({ ok: false, error: 'guarda la campaña antes de enviarla' }, 422);
 
-  // Reservar la campaña: solo se puede lanzar una vez (las tandas siguientes las envía el servidor cada 24 h)
+  // Reservar la campaña: solo se puede lanzar una vez (las tandas siguientes las envía el servidor a las 18:00).
+  // Con programar, no se envía nada ahora: la primera tanda sale en la próxima ventana de las 18:00.
   const por_dia = Math.max(0, Math.floor(Number(porDia) || 0));
+  const programada = Boolean(programar) && por_dia > 0;
   const claim = await db.execute({
-    sql: "UPDATE campanas SET asunto=?, html=?, audiencia=?, por_dia=?, estado='enviando', ultima_tanda=datetime('now') WHERE id=? AND estado NOT IN ('enviando','enviado','pausado')",
+    sql: `UPDATE campanas SET asunto=?, html=?, audiencia=?, por_dia=?, estado='enviando', ultima_tanda=${programada ? 'NULL' : "datetime('now')"} WHERE id=? AND estado NOT IN ('enviando','enviado','pausado')`,
     args: [asunto, html, audiencia, por_dia, campanaId],
   });
   if (claim.rowsAffected !== 1) return json({ ok: false, error: 'Esta campaña ya fue enviada o está en envío diario.' }, 409);
+  if (programada) return json({ ok: true, programada: true, enviados: 0 });
 
   const { rows: [campana] } = await db.execute({ sql: 'SELECT * FROM campanas WHERE id=?', args: [campanaId] });
   const r = await enviarTanda(db, campana);
