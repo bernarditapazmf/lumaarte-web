@@ -1,13 +1,41 @@
 import { initDb } from './db.js';
 import { unsubscribeFooterHtml, unsubscribeUrl } from './unsubscribe.js';
+import { RETIRO_MUJERES, contarOcupados } from './experiencias.js';
 
 const FROM = 'Luma Arte <contacto@lumaarte.com>';
 const REPLY_TO = 'contacto@lumaarte.com';
 
+// Correos de quienes ya pagaron el retiro (la inscrita y, si fue regalo, quien lo compró)
+const INSCRITAS_RETIRO = `SELECT lower(trim(email)) FROM inscripciones WHERE estado='pagado' AND email IS NOT NULL
+  UNION SELECT lower(trim(comprador_email)) FROM inscripciones WHERE estado='pagado' AND comprador_email IS NOT NULL`;
+
 export const AUDIENCIAS = {
   suscriptores: "(origen='newsletter' OR tags LIKE '%suscriptor%')",
   todos: '1=1',
+  sin_inscritas: `lower(trim(email)) NOT IN (${INSCRITAS_RETIRO})`,
 };
+
+// Columna campanas.inicio: día (AAAA-MM-DD, hora de Chile) desde el que puede salir la primera tanda.
+// Se crea aquí y no en db.js para no depender de otras migraciones.
+let columnaInicio = null;
+export function asegurarColumnaInicio(db) {
+  columnaInicio ??= (async () => {
+    const { rows } = await db.execute('PRAGMA table_info(campanas)');
+    if (!rows.some(r => r.name === 'inicio')) {
+      await db.execute('ALTER TABLE campanas ADD COLUMN inicio TEXT').catch(e => {
+        if (!/duplicate column/i.test(String(e))) throw e;
+      });
+    }
+  })().catch(e => { columnaInicio = null; throw e; });
+  return columnaInicio;
+}
+
+// {cupos} → cupos que quedan en el retiro en el momento del envío
+export async function conCupos(db, texto) {
+  if (!String(texto ?? '').includes('{cupos}')) return texto;
+  const quedan = Math.max(RETIRO_MUJERES.cuposTotales - await contarOcupados(db, RETIRO_MUJERES), 0);
+  return texto.replaceAll('{cupos}', String(quedan));
+}
 
 function escapar(s) {
   return String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -113,8 +141,10 @@ export async function enviarTanda(db, campana) {
     args: [campana.id, limite],
   });
 
+  const asunto = await conCupos(db, campana.asunto);
+  const html = await conCupos(db, campana.html);
   const { errors } = await enviarLotes(
-    rows.map(r => armarCorreo(r, campana.asunto, campana.html)),
+    rows.map(r => armarCorreo(r, asunto, html)),
     (ok, fallidos) => db.batch([
       ...ok.map(e => ({ sql: 'INSERT OR IGNORE INTO campana_envios (campana_id, email) VALUES (?,?)', args: [campana.id, e] })),
       ...fallidos.map(f => ({ sql: 'INSERT OR IGNORE INTO campana_envios (campana_id, email, error) VALUES (?,?,?)', args: [campana.id, f.email, f.error] })),
@@ -151,7 +181,12 @@ export function inicioVentanaTanda(ahora = new Date()) {
   return desde.toISOString().slice(0, 19).replace('T', ' ');
 }
 
-// Campañas por tandas: una tanda al día, a las 18:00 de Chile.
+// Fecha de hoy en Chile, AAAA-MM-DD
+export function hoyChile(ahora = new Date()) {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: ZONA, year: 'numeric', month: '2-digit', day: '2-digit' }).format(ahora);
+}
+
+// Campañas por tandas: una tanda al día, a las 18:00 de Chile, desde el día de inicio si tiene uno.
 // Además deben haber pasado 12 h desde la anterior, para no mandar dos tandas seguidas a una misma campaña.
 const PENDIENTE = "(ultima_tanda IS NULL OR (ultima_tanda < ? AND ultima_tanda <= datetime('now','-12 hours')))";
 
@@ -160,9 +195,10 @@ export async function revisarTandas() {
   const desde = inicioVentanaTanda();
   if (!desde) return;
   const db = await initDb();
+  await asegurarColumnaInicio(db);
   const { rows } = await db.execute({
-    sql: `SELECT * FROM campanas WHERE estado='enviando' AND por_dia > 0 AND ${PENDIENTE}`,
-    args: [desde],
+    sql: `SELECT * FROM campanas WHERE estado='enviando' AND por_dia > 0 AND ${PENDIENTE} AND (inicio IS NULL OR inicio <= ?)`,
+    args: [desde, hoyChile()],
   });
   for (const c of rows) {
     // Reservar la tanda antes de enviar, para que dos procesos no la manden dos veces

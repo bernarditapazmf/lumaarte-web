@@ -2,6 +2,7 @@
 import AdminLayout from '../../../layouts/AdminLayout.astro';
 import { isAuthenticated } from '../../../lib/auth.js';
 import { initDb } from '../../../lib/db.js';
+import { AUDIENCIAS } from '../../../lib/newsletter.js';
 
 if (!isAuthenticated(Astro.request)) return Astro.redirect('/admin/login');
 
@@ -21,6 +22,10 @@ const { rows: todosRows } = await db.execute(
   "SELECT COUNT(DISTINCT lower(email)) as cnt FROM contactos WHERE email IS NOT NULL AND email != '' AND unsubscribed_at IS NULL"
 );
 const todosCount = Number(todosRows[0]?.cnt ?? 0);
+const { rows: sinInscRows } = await db.execute(
+  `SELECT COUNT(DISTINCT lower(email)) as cnt FROM contactos WHERE email IS NOT NULL AND email != '' AND unsubscribed_at IS NULL AND ${AUDIENCIAS.sin_inscritas}`
+);
+const sinInscritasCount = Number(sinInscRows[0]?.cnt ?? 0);
 
 let secciones = [];
 try { secciones = JSON.parse(campana?.cuerpo || '[]'); } catch {}
@@ -305,6 +310,11 @@ try { secciones = JSON.parse(campana?.cuerpo || '[]'); } catch {}
         <div class="stat-n">{todosCount}</div>
         <div class="stat-l">Toda la base de contactos</div>
       </label>
+      <label class="stat aud">
+        <input type="radio" name="audiencia" value="sin_inscritas" onchange="updateSummary()" />
+        <div class="stat-n">{sinInscritasCount}</div>
+        <div class="stat-l">Toda la base, menos inscritas al retiro</div>
+      </label>
     </div>
     <div class="stats">
       <div class="stat">
@@ -317,6 +327,7 @@ try { secciones = JSON.parse(campana?.cuerpo || '[]'); } catch {}
       <div class="c-hint">Máximo de correos por día. Las tandas salen todos los días a las 18:00 (hora de Chile), sin repetir a nadie. Déjalo vacío para enviar a todos de una vez. Sube el número de a poco para cuidar la reputación del dominio.</div>
       <input type="number" id="f-por-dia" min="1" step="1" placeholder="Ej: 400" oninput="updateSummary()" />
       <label class="c-hint" style="display:flex;gap:8px;align-items:center;margin-top:10px;cursor:pointer"><input type="checkbox" id="f-programar" checked onchange="updateSummary()" style="width:auto" /> Que la primera tanda también salga a las 18:00 (si no, sale al confirmar)</label>
+      <label class="c-hint" style="display:flex;gap:8px;align-items:center;margin-top:8px">Desde el día <input type="date" id="f-inicio" onchange="updateSummary()" style="width:auto" /> <span>(opcional; vacío = hoy o mañana)</span></label>
     </div>
     <div class="test-box">
       <label class="c-label">Enviar correo de prueba</label>
@@ -368,7 +379,7 @@ try { secciones = JSON.parse(campana?.cuerpo || '[]'); } catch {}
   </button>
 </div>
 
-<script define:vars={{ campanaId: campana?.id ?? null, campanaEstado: campana?.estado ?? 'borrador', seccionesIniciales: secciones, conteos: { suscriptores: subsCount, todos: todosCount } }}>
+<script define:vars={{ campanaId: campana?.id ?? null, campanaEstado: campana?.estado ?? 'borrador', seccionesIniciales: secciones, conteos: { suscriptores: subsCount, todos: todosCount, sin_inscritas: sinInscritasCount } }}>
 // ─── ESTADO ─────────────────────────────────────────
 let step = 1;
 let savedId = campanaId;
@@ -587,7 +598,8 @@ window.sendAll = async () => {
   const porDia = porDiaVal();
   const audiencia = aud();
   const programar = programarVal();
-  if (!confirm(`¿${programar ? 'Programar' : 'Enviar'} "${asunto}" a ${destTexto()}${porDia ? `, en tandas de ${porDia} al día` : ''}${programar ? ', empezando hoy o mañana a las 18:00' : ''}? Esta acción no se puede deshacer.`)) return;
+  const inicio = programar ? v('f-inicio') : '';
+  if (!confirm(`¿${programar ? 'Programar' : 'Enviar'} "${asunto}" a ${destTexto()}${porDia ? `, en tandas de ${porDia} al día` : ''}${programar ? `, empezando ${inicio ? `el ${inicio}` : 'hoy o mañana'} a las 18:00` : ''}? Esta acción no se puede deshacer.`)) return;
   await saveDraft();
   const nxt = document.getElementById('btn-next');
   nxt.disabled = true; nxt.textContent = 'Enviando…';
@@ -595,12 +607,12 @@ window.sendAll = async () => {
   const res = await fetch('/api/admin/newsletter-send', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ test: false, asunto, html, campanaId: savedId, audiencia, porDia, programar }),
+    body: JSON.stringify({ test: false, asunto, html, campanaId: savedId, audiencia, porDia, programar, inicio: inicio || null }),
   });
   const data = await res.json();
   nxt.disabled = false;
   if (data.ok && data.programada) {
-    setStatus('✓ Programada: la primera tanda sale a las 18:00.', true);
+    setStatus(`✓ Programada: la primera tanda sale ${data.inicio ? `el ${data.inicio}` : ''} a las 18:00.`, true);
     setTimeout(() => { window.location.href = '/admin/newsletter'; }, 2500);
   } else if (data.ok) {
     setStatus(`✓ Enviado a ${data.enviados} personas${data.errors?.length ? ` (${data.errors.length} con error)` : ''}${data.pendientes ? `. Quedan ${data.pendientes}: siguen mañana.` : '.'}`, true);
@@ -617,7 +629,9 @@ function programarVal() { return porDiaVal() > 0 && Boolean(document.getElementB
 function aud() { return document.querySelector('input[name="audiencia"]:checked')?.value || 'suscriptores'; }
 function destTexto() {
   const a = aud();
-  return a === 'todos' ? `toda la base de contactos (${conteos.todos})` : `${conteos.suscriptores} suscriptores`;
+  if (a === 'todos') return `toda la base de contactos (${conteos.todos})`;
+  if (a === 'sin_inscritas') return `toda la base menos inscritas al retiro (${conteos.sin_inscritas})`;
+  return `${conteos.suscriptores} suscriptores`;
 }
 
 // ─── RESUMEN ─────────────────────────────────────────

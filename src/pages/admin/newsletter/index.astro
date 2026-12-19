@@ -85,7 +85,7 @@ const totalSubs = subs[0]?.total ?? 0;
             <tr>
               <td style="font-weight:400">{c.asunto}</td>
               <td><span class={`badge badge-${c.estado}`}>{c.estado}</span></td>
-              <td>{c.enviados ?? 0}{(c.estado === 'enviando' || c.estado === 'pausado') && c.por_dia ? <span style="color:rgba(33,31,24,.45)"> · {c.por_dia}/día</span> : null}</td>
+              <td>{c.enviados ?? 0}{(c.estado === 'enviando' || c.estado === 'pausado') && c.por_dia ? <span style="color:rgba(33,31,24,.45)"> · {c.por_dia}/día{c.inicio && Number(c.enviados || 0) === 0 ? ` · desde ${c.inicio}` : ''}</span> : null}</td>
               <td style="color:rgba(33,31,24,.45);font-size:12px">{c.created_at?.slice(0,10)}</td>
               <td class="actions">
                 {c.estado === 'enviando' && <button class="btn-edit" data-id={c.id} data-accion="pausar" onclick="cambiarEstado(this)">Pausar</button>}
