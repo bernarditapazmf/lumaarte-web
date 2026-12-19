@@ -1,0 +1,90 @@
+---
+import AdminLayout from '../../../layouts/AdminLayout.astro';
+import { isAuthenticated } from '../../../lib/auth.js';
+import { initDb } from '../../../lib/db.js';
+import { ALIANZAS, ALIANZAS_COPIA } from '../../../lib/alianzas.js';
+import { conCupos } from '../../../lib/newsletter.js';
+
+if (!isAuthenticated(Astro.request)) return Astro.redirect('/admin/login');
+
+const db = await initDb();
+const { rows } = await db.execute('SELECT clave, para, modo, created_at FROM alianzas_envios ORDER BY created_at DESC');
+const envios = (clave, modo) => rows.filter(r => r.clave === clave && r.modo === modo);
+const previas = Object.fromEntries(await Promise.all(ALIANZAS.map(async a => [a.clave, await conCupos(db, a.html)])));
+const programado = (iso) => new Intl.DateTimeFormat('es-CL', { timeZone: 'America/Santiago', dateStyle: 'full', timeStyle: 'short' }).format(new Date(iso));
+const fecha = (s) => s ? String(s).slice(0, 16).replace('T', ' ') : '';
+
+const ok = Astro.url.searchParams.get('ok');
+const error = Astro.url.searchParams.get('error');
+const mensajes = {
+  prueba: `Prueba enviada a ${ALIANZAS_COPIA}. Revísala en Zoho.`,
+  real: 'Correo enviado. Te llega una copia oculta a contacto@lumaarte.com.',
+  no_api_key: 'Falta RESEND_API_KEY en el servidor.',
+  ya_enviado: 'Este correo ya se había enviado a la organización. No se volvió a enviar.',
+  resend: 'Resend rechazó el envío. Revisa los logs de Render.',
+  desconocida: 'No encontré ese correo.',
+};
+---
+<AdminLayout title="Alianzas" active="alianzas">
+  <style>
+    h1{font-family:'Mackinac',serif;font-size:26px;font-weight:400;margin-bottom:8px}
+    h1 em{font-style:italic}
+    .sub{font-size:13px;color:rgba(33,31,24,.5);margin-bottom:24px;max-width:680px;line-height:1.6}
+    .aviso{padding:12px 16px;border-radius:8px;font-size:13px;margin-bottom:20px}
+    .aviso.ok{background:#e5ebd2;color:#3c4a12}.aviso.error{background:#f5dede;color:#8a2020}
+    .card{background:#fdfcf8;border:.5px solid rgba(33,31,24,.1);border-radius:10px;padding:22px;margin-bottom:28px;display:grid;grid-template-columns:300px 1fr;gap:24px}
+    .card h2{font-family:'Mackinac',serif;font-size:20px;font-weight:400;margin-bottom:10px}
+    .dato{font-size:13px;margin-bottom:6px;line-height:1.5}
+    .muted{font-size:11px;color:rgba(33,31,24,.45)}
+    .pill{display:inline-block;padding:3px 9px;border-radius:20px;font-size:10px;letter-spacing:.04em;margin:8px 0}
+    .enviado{background:#e5ebd2;color:#3c4a12}.pendiente{background:#f3eed8;color:#7a6512}
+    form{margin-top:12px}
+    button{font:inherit;font-size:13px;padding:9px 14px;border-radius:6px;cursor:pointer;width:100%}
+    .btn-prueba{background:transparent;border:.5px solid rgba(33,31,24,.3);color:#211f18}
+    .btn-real{background:#54582f;border:none;color:#fdfcf8}
+    .btn-real:disabled{background:rgba(33,31,24,.15);color:rgba(33,31,24,.4);cursor:default}
+    iframe{width:100%;height:720px;border:.5px solid rgba(33,31,24,.1);border-radius:8px;background:#f3f1ea}
+    @media (max-width:900px){.card{grid-template-columns:1fr}}
+  </style>
+
+  <h1>Alianzas <em>Cupos para regalar</em></h1>
+  <p class="sub">Correos 1 a 1 a fundaciones y organizaciones de mujeres para el Retiro del 23 de enero. Salen por Resend desde contacto@lumaarte.com, y las respuestas llegan a esa misma casilla. Los correos programados salen solos a su hora, y cada uno se envía una sola vez.</p>
+
+  {ok && mensajes[ok] && <div class="aviso ok">{mensajes[ok]}</div>}
+  {error && mensajes[error] && <div class="aviso error">{mensajes[error]}</div>}
+
+  {ALIANZAS.map(a => {
+    const reales = envios(a.clave, 'real');
+    const pruebas = envios(a.clave, 'prueba');
+    return (
+      <div class="card" id={a.clave}>
+        <div>
+          <h2>{a.organizacion}</h2>
+          <p class="dato"><strong>Para:</strong> {a.para}</p>
+          <p class="muted">Email sacado de <a href={a.fuenteEmail} target="_blank">{a.fuenteEmail}</a></p>
+          <p class="dato" style="margin-top:10px"><strong>Asunto:</strong> {a.asunto}</p>
+          {reales.length
+            ? <span class="pill enviado">Enviado {fecha(reales[0].created_at)}</span>
+            : a.enviarEl
+              ? <span class="pill pendiente">Programado: {programado(a.enviarEl)}</span>
+              : <span class="pill pendiente">Sin enviar</span>}
+          {pruebas.length > 0 && <p class="muted">Pruebas enviadas: {pruebas.length} (última {fecha(pruebas[0].created_at)})</p>}
+
+          <form method="POST" action="/api/admin/alianzas-enviar">
+            <input type="hidden" name="clave" value={a.clave} />
+            <input type="hidden" name="modo" value="prueba" />
+            <button class="btn-prueba" type="submit">Enviarme una prueba a {ALIANZAS_COPIA}</button>
+          </form>
+          <form method="POST" action="/api/admin/alianzas-enviar" onsubmit={`return confirm('¿Enviar el correo a ${a.organizacion} (${a.para})? Sale una sola vez.')`}>
+            <input type="hidden" name="clave" value={a.clave} />
+            <input type="hidden" name="modo" value="real" />
+            <button class="btn-real" type="submit" disabled={reales.length > 0}>
+              {reales.length ? 'Ya enviado' : `Enviar a ${a.organizacion}`}
+            </button>
+          </form>
+        </div>
+        <iframe title={`Vista previa del correo a ${a.organizacion}`} srcdoc={previas[a.clave]}></iframe>
+      </div>
+    );
+  })}
+</AdminLayout>

@@ -216,6 +216,18 @@ export async function initDb() {
     )
   `);
 
+  // Correos 1 a 1 a fundaciones (cupos del retiro para regalar). Una fila por envío.
+  await db.execute(`
+    CREATE TABLE IF NOT EXISTS alianzas_envios (
+      id          INTEGER PRIMARY KEY AUTOINCREMENT,
+      clave       TEXT NOT NULL,
+      para        TEXT NOT NULL,
+      modo        TEXT NOT NULL,
+      resend_id   TEXT,
+      created_at  TEXT DEFAULT CURRENT_TIMESTAMP
+    )
+  `);
+
   // Migración puntual: actualizar costo_enmarcado_A4 si aún está vacío
   await db.execute(`UPDATE configuracion SET valor='33900', descripcion='Enmarcado A4 con paspartú 3cm (Maderarte Frutillar)' WHERE clave='costo_enmarcado_A4' AND (valor IS NULL OR valor='')`);
 
