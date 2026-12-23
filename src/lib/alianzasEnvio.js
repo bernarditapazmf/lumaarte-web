@@ -1,6 +1,6 @@
 import { initDb } from './db.js';
 import { conCupos } from './newsletter.js';
-import { ALIANZAS, ALIANZAS_FROM, ALIANZAS_REPLY_TO, ALIANZAS_COPIA } from './alianzas.js';
+import { ALIANZAS, ALIANZAS_FROM, ALIANZAS_REPLY_TO, ALIANZAS_COPIA, seguimientoDe } from './alianzas.js';
 
 // Reserva el envío real con un índice único: aunque dos procesos lo intenten, sale una sola vez.
 async function asegurarIndice(db) {
@@ -66,15 +66,22 @@ export async function enviarAlianza(db, a, modo) {
   return { ok: true };
 }
 
-// Lo llama el middleware cada 5 minutos: manda los correos programados cuya hora ya llegó.
+// Lo llama el middleware cada 5 minutos: manda los correos programados cuya hora ya llegó,
+// y los seguimientos, que solo salen si el primer correo de esa organización ya se envió.
 export async function revisarAlianzas(ahora = new Date()) {
-  const vencidas = ALIANZAS.filter(a => a.enviarEl && new Date(a.enviarEl) <= ahora);
-  if (!vencidas.length) return;
+  const vence = iso => iso && new Date(iso) <= ahora;
+  const vencidas = ALIANZAS.filter(a => vence(a.enviarEl));
+  const seguimientos = ALIANZAS.filter(a => a.seguimiento && vence(a.seguimientoEl));
+  if (!vencidas.length && !seguimientos.length) return;
   const db = await initDb();
   await asegurarIndice(db);
   const { rows } = await db.execute(`SELECT clave FROM alianzas_envios WHERE modo = 'real'`);
   const enviadas = new Set(rows.map(r => r.clave));
   for (const a of vencidas) {
     if (!enviadas.has(a.clave)) await enviarAlianza(db, a, 'real');
+  }
+  for (const a of seguimientos) {
+    const s = seguimientoDe(a);
+    if (enviadas.has(a.clave) && !enviadas.has(s.clave)) await enviarAlianza(db, s, 'real');
   }
 }

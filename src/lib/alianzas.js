@@ -44,6 +44,8 @@ export const ALIANZAS = [
     organizacion: 'Mujeres Patagonia',
     para: 'somos@mujerespatagonia.cl',
     enviarEl: '2026-12-21T08:30:00-03:00', // lunes 21-dic 8:30 Chile, aprobado por la usuaria
+    seguimientoEl: '2026-12-23T08:30:00-03:00', // 2 días después del correo
+    seguimiento: { saludo: 'Hola de nuevo, equipo de Mujeres Patagonia:', trato: 'ustedes', idea: 'regalar cupos a mujeres de su red' },
     fuenteEmail: 'https://mujerespatagonia.cl/',
     asunto: 'Un regalo para mujeres de la red: retiro en Frutillar el 23 de enero',
     html: plantilla({
@@ -64,6 +66,8 @@ export const ALIANZAS = [
     organizacion: 'Fundadoras',
     para: 'hola@fundadoras.com',
     enviarEl: '2026-12-21T08:30:00-03:00', // lunes 21-dic 8:30 Chile, aprobado por la usuaria
+    seguimientoEl: '2026-12-23T08:30:00-03:00', // 2 días después del correo
+    seguimiento: { saludo: 'Hola de nuevo, Lorena:', trato: 'tu', idea: 'becar a algunas Fundadoras' },
     fuenteEmail: 'https://fundadoras.com/contacto',
     asunto: 'Una beca de bienestar para tus Fundadoras: retiro de mujeres en Frutillar',
     html: plantilla({
@@ -84,6 +88,8 @@ export const ALIANZAS = [
     organizacion: 'Mujeres por un Lazo',
     para: 'hola@mujeresporunlazo.org',
     enviarEl: '2026-12-22T08:30:00-03:00', // martes 22-dic 8:30 Chile, aprobado por la usuaria
+    seguimientoEl: '2026-12-24T08:30:00-03:00', // 2 días después del correo
+    seguimiento: { saludo: 'Hola de nuevo, equipo de Mujeres por un Lazo:', trato: 'ustedes', idea: 'regalar cupos a mujeres de sus grupos de apoyo' },
     fuenteEmail: 'https://www.mujeresporunlazo.org/contacto',
     asunto: 'Un día de cuidado para las mujeres que acompañan: retiro en Frutillar, 23 de enero',
     html: plantilla({
@@ -104,6 +110,8 @@ export const ALIANZAS = [
     organizacion: 'Corporación Yo Mujer',
     para: 'yomujer@corporacionyomujer.cl',
     enviarEl: '2026-12-22T08:30:00-03:00', // martes 22-dic 8:30 Chile, aprobado por la usuaria
+    seguimientoEl: '2026-12-24T08:30:00-03:00', // 2 días después del correo
+    seguimiento: { saludo: 'Hola de nuevo, equipo de Yo Mujer:', trato: 'ustedes', idea: 'regalar cupos a las mujeres de sus talleres' },
     fuenteEmail: 'https://corporacionyomujer.cl/contacto/',
     asunto: 'Un regalo para las mujeres que acompaña Yo Mujer: retiro en Frutillar',
     html: plantilla({
@@ -124,6 +132,8 @@ export const ALIANZAS = [
     organizacion: 'Corporación Mujeres Siglo XXI',
     para: 'mujeressiglo21loshualles@gmail.com',
     enviarEl: '2026-12-23T08:30:00-03:00', // miércoles 23-dic 8:30 Chile, aprobado por la usuaria
+    seguimientoEl: '2026-12-28T08:30:00-03:00', // el 25-dic es Navidad: se corre al lunes 28
+    seguimiento: { saludo: 'Hola de nuevo, equipo de Mujeres Siglo XXI:', trato: 'ustedes', idea: 'regalar cupos a las mujeres que acompañan' },
     fuenteEmail: 'https://mujeressiglo21.cl/contactanos/',
     asunto: 'Un día de cuidado para las mujeres de Osorno: retiro en Frutillar, 23 de enero',
     html: plantilla({
@@ -144,6 +154,8 @@ export const ALIANZAS = [
     organizacion: 'Corporación Valientes',
     para: 'corporacionvalientes@gmail.com',
     enviarEl: '2026-12-23T08:30:00-03:00', // miércoles 23-dic 8:30 Chile, aprobado por la usuaria
+    seguimientoEl: '2026-12-28T08:30:00-03:00', // el 25-dic es Navidad: se corre al lunes 28
+    seguimiento: { saludo: 'Hola de nuevo, equipo de Valientes:', trato: 'ustedes', idea: 'regalar cupos a las mujeres que acompañan' },
     fuenteEmail: 'https://corporacionvalientes.cl/contacto/',
     asunto: 'Un día para habitar el cuerpo con suavidad: retiro de mujeres en Frutillar',
     html: plantilla({
@@ -164,6 +176,8 @@ export const ALIANZAS = [
     organizacion: 'ComunidadMujer',
     para: 'hola@comunidadmujer.cl',
     enviarEl: '2026-12-23T08:30:00-03:00', // miércoles 23-dic 8:30 Chile, aprobado por la usuaria
+    seguimientoEl: '2026-12-28T08:30:00-03:00', // el 25-dic es Navidad: se corre al lunes 28
+    seguimiento: { saludo: 'Hola de nuevo, equipo de ComunidadMujer:', trato: 'ustedes', idea: 'regalar cupos a lideresas o cuidadoras de su red' },
     fuenteEmail: 'https://www.comunidadmujer.cl/',
     asunto: 'Las que cuidan también necesitan cuidado: retiro de mujeres en Frutillar',
     html: plantilla({
@@ -180,6 +194,27 @@ export const ALIANZAS = [
     }),
   },
 ];
+
+// Seguimiento cortito, como respuesta al primer correo. Sin foto, para que se lea como un correo personal.
+// Solo sale si el primer correo ya se envió (ver revisarAlianzas).
+export function seguimientoDe(a) {
+  const { saludo, trato, idea } = a.seguimiento;
+  const tu = trato === 'tu';
+  const parrafos = [
+    saludo,
+    `¿${tu ? 'Alcanzaste' : 'Alcanzaron'} a leer mi propuesta del retiro de mujeres en Frutillar, el sábado 23 de enero? Si ${tu ? 'te' : 'les'} resuena la idea de ${idea}, ${tu ? 'llámame' : 'llámenme'} y lo conversamos: <a href="tel:+56982243411" style="color:#211f18">+56 9 8224 3411</a>.`,
+    `Quedan {cupos} cupos. Aquí ${tu ? 'puedes' : 'pueden'} ver el retiro: <a href="${LANDING}" style="color:#54582f">lumaarte.com/experiencias</a>`,
+  ];
+  const html = `<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="margin:0;background:#fdfcf8">
+<div style="font-family:Georgia,serif;max-width:560px;margin:0 auto;color:#211f18;padding:28px 24px">
+  ${parrafos.map(p => `<p style="${P}">${p}</p>`).join('\n  ')}
+  <p style="font-size:16px;line-height:1.75;margin:0">Un abrazo,<br><em>Berni</em><br><span style="font-size:14px;color:rgba(33,31,24,.7)">Bernardita Mir · Luma Arte</span></p>
+</div>
+</body></html>`;
+  return { clave: `${a.clave}:seguimiento`, organizacion: a.organizacion, para: a.para, asunto: `Re: ${a.asunto}`, html };
+}
 
 export function alianzaPorClave(clave) {
   return ALIANZAS.find(a => a.clave === clave) ?? null;
