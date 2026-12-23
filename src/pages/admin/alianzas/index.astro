@@ -68,9 +68,11 @@ const mensajes = {
             : a.enviarEl
               ? <span class="pill pendiente">Programado: {programado(a.enviarEl)}</span>
               : <span class="pill pendiente">Sin enviar</span>}
-          {a.seguimientoEl && (envios(`${a.clave}:seguimiento`, 'real').length
-            ? <p class="muted">Seguimiento enviado {fecha(envios(`${a.clave}:seguimiento`, 'real')[0].created_at)}</p>
-            : <p class="muted">Seguimiento programado: {programado(a.seguimientoEl)}</p>)}
+          {(a.seguimientosEl ?? []).map((iso, k) => {
+            const clave = k === 0 ? `${a.clave}:seguimiento` : `${a.clave}:seguimiento${k + 1}`;
+            const hecho = envios(clave, 'real');
+            return <p class="muted">Seguimiento {k + 1}: {hecho.length ? `enviado ${fecha(hecho[0].created_at)}` : a.detener ? 'cancelado (respondió)' : `programado ${programado(iso)}`}</p>;
+          })}
           {pruebas.length > 0 && <p class="muted">Pruebas enviadas: {pruebas.length} (última {fecha(pruebas[0].created_at)})</p>}
 
           <form method="POST" action="/api/admin/alianzas-enviar">
