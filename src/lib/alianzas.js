@@ -200,6 +200,167 @@ export const ALIANZAS = [
       ],
     }),
   },
+  {
+    clave: 'mujeres-del-pacifico',
+    organizacion: 'Mujeres del Pacífico',
+    para: 'info@mujeresdelpacifico.org',
+    enviarEl: '2026-12-23T13:30:00-03:00', // tercera ronda: hoy mismo, aprobado por la usuaria
+    seguimientosEl: ['2026-12-28T08:30:00-03:00', '2027-01-04T08:30:00-03:00', '2027-01-11T08:30:00-03:00'], // el 25 es Navidad: primer seguimiento el lunes 28 · 3 seguimientos; si responde, poner detener: true
+    detener: false,
+    seguimiento: { saludo: 'Hola de nuevo, equipo de Mujeres del Pacífico:', trato: 'ustedes', idea: 'regalar cupos a emprendedoras de su comunidad' },
+    fuenteEmail: 'https://www.mujeresdelpacifico.org/nosotros-2/',
+    asunto: 'Un regalo para emprendedoras de su comunidad: retiro de mujeres en Frutillar',
+    html: plantilla({
+      saludo: 'Hola, equipo de Mujeres del Pacífico:',
+      foto: 'circulo.jpg',
+      alt: 'Círculo de mujeres sentadas en el suelo de madera alrededor de un altar',
+      parrafos: [
+        'Soy Bernardita Mir, fundadora de Luma Arte, una empresa que busca impulsar viajes con sentido: que la gente venga al sur no solo a mirarlo, sino a vivir algo que la cambie por dentro.',
+        `El <strong>sábado 23 de enero</strong> hacemos nuestro primer <strong>Retiro de mujeres en Frutillar</strong>. ${RETIRO}`,
+        'Pensé en ustedes porque impulsan y conectan a miles de emprendedoras, y sé lo que cuesta sostener un negocio: lo primero que se suelta es el tiempo para una misma. Este retiro les devuelve un día entero de pausa y de cuerpo, en comunidad con otras mujeres y en la naturaleza del sur, para volver con claridad y energía a lo que están construyendo.',
+        'Por eso les propongo <strong>comprar un grupo de cupos a precio preferencial para regalarlos</strong> a emprendedoras de su comunidad, como premio, beca o reconocimiento. Para grupos de 3 cupos o más, el valor sería de <strong>$98.000 por cupo</strong> (el valor normal va de $115.000 a $150.000). Quedan {cupos} cupos.',
+        '¿Conversamos? Me encantaría contarles más por teléfono, cuando les acomode.',
+      ],
+    }),
+  },
+  {
+    clave: 'mujeres-empresarias',
+    organizacion: 'Mujeres Empresarias',
+    para: 'contacto@me.cl',
+    enviarEl: '2026-12-23T13:30:00-03:00', // tercera ronda: hoy mismo, aprobado por la usuaria
+    seguimientosEl: ['2026-12-28T08:30:00-03:00', '2027-01-04T08:30:00-03:00', '2027-01-11T08:30:00-03:00'], // el 25 es Navidad: primer seguimiento el lunes 28 · 3 seguimientos; si responde, poner detener: true
+    detener: false,
+    seguimiento: { saludo: 'Hola de nuevo, equipo de Mujeres Empresarias:', trato: 'ustedes', idea: 'regalar cupos a mujeres de sus programas' },
+    fuenteEmail: 'https://me.cl/',
+    asunto: 'Un día de pausa para mujeres que lideran: retiro en Frutillar, 23 de enero',
+    html: plantilla({
+      saludo: 'Hola, equipo de Mujeres Empresarias:',
+      foto: 'yurt-bosque.jpg',
+      alt: 'Yurt entre los árboles del bosque del sur, donde se hace el retiro',
+      parrafos: [
+        'Soy Bernardita Mir, fundadora de Luma Arte, una empresa que busca impulsar viajes con sentido: que la gente venga al sur no solo a mirarlo, sino a vivir algo que la cambie por dentro.',
+        `El <strong>sábado 23 de enero</strong> hacemos nuestro primer <strong>Retiro de mujeres en Frutillar</strong>. ${RETIRO}`,
+        'Pensé en ustedes porque llevan 25 años acompañando a mujeres que lideran empresas, equipos y proyectos, y que casi nunca se dan un día solo para ellas. Este retiro es esa pausa: bajar el ritmo, volver al cuerpo y compartir con otras mujeres en la naturaleza del sur, para liderar desde un lugar más sereno.',
+        'Por eso les propongo <strong>comprar un grupo de cupos a precio preferencial para regalarlos</strong> a mujeres de sus programas o de su comunidad, por ejemplo como reconocimiento a algunas de sus 100 Mujeres Líderes del sur. Para grupos de 3 cupos o más, el valor sería de <strong>$98.000 por cupo</strong> (el valor normal va de $115.000 a $150.000). Quedan {cupos} cupos.',
+        '¿Conversamos? Me encantaría contarles más por teléfono, cuando les acomode.',
+      ],
+    }),
+  },
+  {
+    clave: 'camara-puerto-montt',
+    organizacion: 'Comité de la Mujer, Cámara de Comercio de Puerto Montt',
+    para: 'contacto@camarapuertomontt.cl',
+    enviarEl: '2026-12-23T13:30:00-03:00', // tercera ronda: hoy mismo, aprobado por la usuaria
+    seguimientosEl: ['2026-12-28T08:30:00-03:00', '2027-01-04T08:30:00-03:00', '2027-01-11T08:30:00-03:00'], // el 25 es Navidad: primer seguimiento el lunes 28 · 3 seguimientos; si responde, poner detener: true
+    detener: false,
+    seguimiento: { saludo: 'Hola de nuevo, equipo del Comité de la Mujer:', trato: 'ustedes', idea: 'regalar cupos a empresarias del Comité' },
+    fuenteEmail: 'https://www.camarapuertomontt.cl/contacto/',
+    asunto: 'Para el Comité de la Mujer: retiro de mujeres en Frutillar, 23 de enero',
+    html: plantilla({
+      saludo: 'Hola, Margarita y equipo del Comité de la Mujer de la Cámara de Comercio:',
+      foto: 'yurt-bosque.jpg',
+      alt: 'Yurt entre los árboles del bosque del sur, donde se hace el retiro',
+      parrafos: [
+        'Soy Bernardita Mir, fundadora de Luma Arte, una empresa que busca impulsar viajes con sentido: que la gente venga al sur no solo a mirarlo, sino a vivir algo que la cambie por dentro.',
+        `El <strong>sábado 23 de enero</strong> hacemos nuestro primer <strong>Retiro de mujeres en Frutillar</strong>. ${RETIRO}`,
+        'Pensé en ustedes porque el Comité nació este año para reunir y fortalecer a las mujeres que emprenden y lideran en Puerto Montt, y este retiro se hace a menos de una hora de ahí. Es un día para que empresarias de la región se den una pausa, vuelvan al cuerpo y se conecten entre ellas desde un lugar distinto al de las reuniones de trabajo.',
+        'Por eso les propongo <strong>comprar un grupo de cupos a precio preferencial para regalarlos</strong> a empresarias del Comité, o hacer del retiro una actividad del Comité con un grupo de cupos reservados. Para grupos de 3 cupos o más, el valor sería de <strong>$98.000 por cupo</strong> (el valor normal va de $115.000 a $150.000). Quedan {cupos} cupos.',
+        '¿Conversamos? Me encantaría contarles más por teléfono, cuando les acomode.',
+      ],
+    }),
+  },
+  {
+    clave: 'chilemujeres',
+    organizacion: 'Fundación ChileMujeres',
+    para: 'contacto@chilemujeres.cl',
+    enviarEl: '2026-12-23T13:30:00-03:00', // tercera ronda: hoy mismo, aprobado por la usuaria
+    seguimientosEl: ['2026-12-28T08:30:00-03:00', '2027-01-04T08:30:00-03:00', '2027-01-11T08:30:00-03:00'], // el 25 es Navidad: primer seguimiento el lunes 28 · 3 seguimientos; si responde, poner detener: true
+    detener: false,
+    seguimiento: { saludo: 'Hola de nuevo, equipo de ChileMujeres:', trato: 'ustedes', idea: 'regalar cupos a mujeres de sus programas' },
+    fuenteEmail: 'https://www.chilemujeres.cl/',
+    asunto: 'Un beneficio de bienestar para mujeres trabajadoras: retiro en Frutillar',
+    html: plantilla({
+      saludo: 'Hola, equipo de Fundación ChileMujeres:',
+      foto: 'circulo.jpg',
+      alt: 'Círculo de mujeres sentadas en el suelo de madera alrededor de un altar',
+      parrafos: [
+        'Soy Bernardita Mir, fundadora de Luma Arte, una empresa que busca impulsar viajes con sentido: que la gente venga al sur no solo a mirarlo, sino a vivir algo que la cambie por dentro.',
+        `El <strong>sábado 23 de enero</strong> hacemos nuestro primer <strong>Retiro de mujeres en Frutillar</strong>. ${RETIRO}`,
+        'Pensé en ustedes porque trabajan por las oportunidades laborales de las mujeres y junto a empresas que quieren cuidar a sus colaboradoras. Muchas mujeres trabajadoras sostienen su trabajo, su casa y los cuidados, y casi nunca se regalan un día para ellas. Este retiro es justamente eso, en comunidad y en la naturaleza del sur.',
+        'Por eso les propongo <strong>comprar un grupo de cupos a precio preferencial para regalarlos</strong> a mujeres de sus programas, o de proponerlo a las empresas con que trabajan como un beneficio de bienestar para sus colaboradoras. Para grupos de 3 cupos o más, el valor sería de <strong>$98.000 por cupo</strong> (el valor normal va de $115.000 a $150.000). Quedan {cupos} cupos.',
+        '¿Conversamos? Me encantaría contarles más por teléfono, cuando les acomode.',
+      ],
+    }),
+  },
+  {
+    clave: 'cholchol',
+    organizacion: 'Fundación Chol-Chol',
+    para: 'info@cholchol.org',
+    enviarEl: '2026-12-23T13:30:00-03:00', // tercera ronda: hoy mismo, aprobado por la usuaria
+    seguimientosEl: ['2026-12-28T08:30:00-03:00', '2027-01-04T08:30:00-03:00', '2027-01-11T08:30:00-03:00'], // el 25 es Navidad: primer seguimiento el lunes 28 · 3 seguimientos; si responde, poner detener: true
+    detener: false,
+    seguimiento: { saludo: 'Hola de nuevo, equipo de Chol-Chol:', trato: 'ustedes', idea: 'regalar cupos a las artesanas con que trabajan' },
+    fuenteEmail: 'https://www.cholchol.org/',
+    asunto: 'Un día de cuidado para las artesanas: retiro de mujeres en Frutillar',
+    html: plantilla({
+      saludo: 'Hola, equipo de Fundación Chol-Chol:',
+      foto: 'yurt-bosque.jpg',
+      alt: 'Yurt entre los árboles del bosque del sur, donde se hace el retiro',
+      parrafos: [
+        'Soy Bernardita Mir, fundadora de Luma Arte, una empresa que busca impulsar viajes con sentido: que la gente venga al sur no solo a mirarlo, sino a vivir algo que la cambie por dentro.',
+        `El <strong>sábado 23 de enero</strong> hacemos nuestro primer <strong>Retiro de mujeres en Frutillar</strong>. ${RETIRO}`,
+        'Pensé en ustedes porque acompañan a artesanas y tejedoras mapuche de La Araucanía, mujeres que crean con las manos y sostienen a sus familias y su cultura. Este retiro tiene mucho de eso: círculo de mujeres, cuerpo y arte terapia, en la naturaleza del sur. Sería un regalo hermoso para mujeres que casi nunca tienen un día solo para ellas.',
+        'Por eso les propongo <strong>comprar un grupo de cupos a precio preferencial para regalarlos</strong> a artesanas y tejedoras con las que trabajan. Para grupos de 3 cupos o más, el valor sería de <strong>$98.000 por cupo</strong> (el valor normal va de $115.000 a $150.000). Quedan {cupos} cupos.',
+        '¿Conversamos? Me encantaría contarles más por teléfono, cuando les acomode.',
+      ],
+    }),
+  },
+  {
+    clave: 'mujer-levantate',
+    organizacion: 'Fundación Mujer Levántate',
+    para: 'contacto@mujerlevantate.cl',
+    enviarEl: '2026-12-23T13:30:00-03:00', // tercera ronda: hoy mismo, aprobado por la usuaria
+    seguimientosEl: ['2026-12-28T08:30:00-03:00', '2027-01-04T08:30:00-03:00', '2027-01-11T08:30:00-03:00'], // el 25 es Navidad: primer seguimiento el lunes 28 · 3 seguimientos; si responde, poner detener: true
+    detener: false,
+    seguimiento: { saludo: 'Hola de nuevo, equipo de Mujer Levántate:', trato: 'ustedes', idea: 'regalar cupos a mujeres de su programa' },
+    fuenteEmail: 'https://www.mujerlevantate.cl/',
+    asunto: 'Un día para volver a empezar: retiro de mujeres en Frutillar',
+    html: plantilla({
+      saludo: 'Hola, equipo de Fundación Mujer Levántate:',
+      foto: 'flor-blanca.jpg',
+      alt: 'Flores blancas entre hojas verdes del bosque',
+      parrafos: [
+        'Soy Bernardita Mir, fundadora de Luma Arte, una empresa que busca impulsar viajes con sentido: que la gente venga al sur no solo a mirarlo, sino a vivir algo que la cambie por dentro.',
+        `El <strong>sábado 23 de enero</strong> hacemos nuestro primer <strong>Retiro de mujeres en Frutillar</strong>. ${RETIRO}`,
+        'Pensé en ustedes porque acompañan a mujeres que están volviendo a empezar después de la cárcel, un camino que pide mucha fuerza. Este retiro les regala un día de cuidado, en un círculo de mujeres que no juzga, con cuerpo, arte y la naturaleza del sur, para reconectar con su propio valor y llevarse un recuerdo de lo que quieren para su vida.',
+        'Por eso les propongo <strong>comprar un grupo de cupos a precio preferencial para regalarlos</strong> a mujeres de su programa de acompañamiento, como reconocimiento a su proceso. Para grupos de 3 cupos o más, el valor sería de <strong>$98.000 por cupo</strong> (el valor normal va de $115.000 a $150.000). Quedan {cupos} cupos.',
+        '¿Conversamos? Me encantaría contarles más por teléfono, cuando les acomode.',
+      ],
+    }),
+  },
+  {
+    clave: 'fundacion-care',
+    organizacion: 'Fundación CARE',
+    para: 'contacto@fundacioncare.cl',
+    enviarEl: '2026-12-23T13:30:00-03:00', // tercera ronda: hoy mismo, aprobado por la usuaria
+    seguimientosEl: ['2026-12-28T08:30:00-03:00', '2027-01-04T08:30:00-03:00', '2027-01-11T08:30:00-03:00'], // el 25 es Navidad: primer seguimiento el lunes 28 · 3 seguimientos; si responde, poner detener: true
+    detener: false,
+    seguimiento: { saludo: 'Hola de nuevo, equipo de Fundación CARE:', trato: 'ustedes', idea: 'regalar cupos a pacientes o cuidadoras' },
+    fuenteEmail: 'https://www.fundacioncare.cl/contactanos/',
+    asunto: 'Un día de cuidado para pacientes y cuidadoras: retiro de mujeres en Frutillar',
+    html: plantilla({
+      saludo: 'Hola, equipo de Fundación CARE:',
+      foto: 'flor-blanca.jpg',
+      alt: 'Flores blancas entre hojas verdes del bosque',
+      parrafos: [
+        'Soy Bernardita Mir, fundadora de Luma Arte, una empresa que busca impulsar viajes con sentido: que la gente venga al sur no solo a mirarlo, sino a vivir algo que la cambie por dentro.',
+        `El <strong>sábado 23 de enero</strong> hacemos nuestro primer <strong>Retiro de mujeres en Frutillar</strong>. ${RETIRO}`,
+        'Pensé en ustedes porque acompañan a pacientes con cáncer y a sus familias, y porque saben que el cáncer también se vive en el ánimo, el de quien lo tiene y el de quien cuida. Este retiro les regala a esas mujeres un día para habitar el cuerpo con suavidad, con arte, agua tibia y un círculo que sostiene, en la naturaleza del sur.',
+        'Por eso les propongo <strong>comprar un grupo de cupos a precio preferencial para regalarlos</strong> a pacientes, sobrevivientes o mujeres que acompañan a un familiar con cáncer. Para grupos de 3 cupos o más, el valor sería de <strong>$98.000 por cupo</strong> (el valor normal va de $115.000 a $150.000). Quedan {cupos} cupos. Si alguna de ellas está en tratamiento, lo conversamos antes para que pueda vivir el día a su ritmo.',
+        '¿Conversamos? Me encantaría contarles más por teléfono, cuando les acomode.',
+      ],
+    }),
+  },
 ];
 
 // Tres seguimientos cortitos, como respuesta al primer correo. Sin foto y sin copia oculta,
